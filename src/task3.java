@@ -1,19 +1,29 @@
+import java.util.Deque;
+import java.util.LinkedList;
+import java.util.Scanner;
+
 public class task3 {
     public static void main(String[] args) {
-        System.out.println(" b = 2, n = 5: " + sumPowers(2, 5));
-    }
+        Scanner sc = new Scanner(System.in);
 
-    public static int sumPowers(int b, int n) {
-        if (n == 0) {
-            return 1;
-        }
-        return power(b, n) + sumPowers(b, n - 1);
-    }
+        int n = sc.nextInt();
 
-    public static int power(int b, int p) {
-        if (p == 0) {
-            return 1;
+        Deque<Integer> shelf = new LinkedList<>();
+
+        for (int i = 0; i < n; i++) {
+            int command = sc.nextInt();
+
+            if (command == 1) {
+                int disk = sc.nextInt();
+                shelf.addFirst(disk);
+            } else if (command == 2) {
+                int disk = sc.nextInt();
+                shelf.addLast(disk);
+            } else if (command == 3) {
+                System.out.println(shelf.removeFirst());
+            } else if (command == 4) {
+                System.out.println(shelf.removeLast());
+            }
         }
-        return b * power(b, p - 1);
     }
 }

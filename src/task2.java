@@ -1,13 +1,37 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
 public class task2 {
     public static void main(String[] args) {
-        int[] d = {7, 4, 6, 9, 17};
-        System.out.println(+ sumArray(d, 4));
-    }
+        Scanner sc = new Scanner(System.in);
 
-    public static int sumArray(int[] arr, int n) {
-        if (n == 0) {
-            return 0;
+        int n = sc.nextInt();
+
+        ArrayList<Integer> list = new ArrayList<>();
+
+        for (int i = 0; i < n; i++) {
+            list.add(sc.nextInt());
         }
-        return arr[n - 1] + sumArray(arr, n - 1);
+
+        int q = sc.nextInt();
+
+        for (int i = 0; i < q; i++) {
+            String command = sc.next();
+
+            if (command.equals("Insert")) {
+                int index = sc.nextInt();
+                int value = sc.nextInt();
+
+                list.add(index, value);
+            } else if (command.equals("Delete")) {
+                int index = sc.nextInt();
+
+                list.remove(index);
+            }
+        }
+
+        for (int num : list) {
+            System.out.print(num + " ");
+        }
     }
 }

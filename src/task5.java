@@ -1,9 +1,6 @@
-import java.util.LinkedList;
-import java.util.Queue;
 import java.util.Scanner;
-import java.util.Stack;
 
-public class Task5 {
+public class task5 {
 
     public static int countStudents(int[] students, int[] samsas) {
 
